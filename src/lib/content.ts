@@ -19,11 +19,29 @@ export type WorkData = {
 	content?: unknown[];
 };
 
+export type MediaValue = {
+	id: string;
+	src?: string;
+	provider?: string;
+	alt?: string;
+	width?: number;
+	height?: number;
+	meta?: { storageKey?: string };
+};
+
+// Images picked in the CMS are stored without a src: a local one keeps its file key in meta.storageKey
+export const mediaUrl = (image?: MediaValue) => {
+	if (image?.src) return image.src;
+	const key = image?.meta?.storageKey;
+	if (key && (image?.provider ?? "local") === "local") return `/_emdash/api/media/file/${encodeURIComponent(key)}`;
+	return undefined;
+};
+
 export type PostData = {
 	title: string;
 	kind?: string;
 	excerpt?: string;
-	featured_image?: { id: string; src?: string; alt?: string; width?: number; height?: number };
+	featured_image?: MediaValue;
 	content?: unknown[];
 	/** Language of the article; missing means English */
 	lang?: "en" | "vi";
