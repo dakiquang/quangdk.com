@@ -66,7 +66,7 @@ a:hover { color: var(--color-red); }
 /* Header */
 .site-header { padding: 1.5rem 0; }
 .site-header .frame { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
-.wordmark { font-weight: 600; letter-spacing: -0.01em; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5em; }
+.wordmark { white-space: nowrap; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5em; }
 .q-mark { width: 1.75em; height: 1.75em; flex: none; }
 .q-mark__ring, .q-mark__slash { fill: none; stroke: var(--color-ink); stroke-width: 11; stroke-linecap: round; }
 .q-mark__dot { fill: var(--color-red); }
@@ -84,7 +84,7 @@ a:hover { color: var(--color-red); }
 .btn:active { transform: scale(0.97); }
 .btn svg { width: 18px; height: 18px; transition: transform 300ms var(--ease); }
 .btn:hover svg { transform: translateX(3px); }
-.site-header .btn { min-height: 44px; padding: 0 1.125rem; }
+.site-header .btn { min-height: 44px; padding: 0 1.125rem; white-space: nowrap; }
 
 /* Type roles */
 .display, .title {
@@ -306,11 +306,15 @@ main { padding-bottom: var(--gap-section); overflow-x: clip; }
   .cs-facts { margin-top: 2.5rem; }
 }
 
-@media (max-width: 600px) {
-  /* Every section stays one tap away: the links take their own row under the name */
+/* Every section stays one tap away: below the width where name, links and button fit on one line, the links take their own row */
+@media (max-width: 720px) {
   .site-header .frame { flex-wrap: wrap; row-gap: 0.25rem; }
   .nav { order: 3; flex-basis: 100%; margin-left: 0; gap: 1.25rem; }
-  .crumbs [aria-current="page"] { max-width: 20ch; }
+}
+
+@media (max-width: 600px) {
+  /* The title sits right below, so the trail keeps only the way back up */
+  .crumbs li:last-child { display: none; }
   .hero .intro, .hero .facts { grid-column: 1 / -1; }
   .hero .facts { gap: 0.75rem; grid-row: 4; }
   .hero-figure { grid-column: 3 / span 8; grid-row: 3; margin-top: 2.5rem; }
