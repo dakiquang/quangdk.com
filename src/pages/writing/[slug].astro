@@ -25,6 +25,9 @@ const t = isVi
 	? { home: "Trang chủ", writing: "Bài viết", crumbs: "Đường dẫn", kind: "Loại", published: "Ngày đăng", by: "Viết bởi", updated: "Cập nhật", back: "Quay lại" }
 	: { home: "Home", writing: "Writing", crumbs: "Breadcrumb", kind: "Kind", published: "Published", by: "Written by", updated: "Updated", back: "Back to writing" };
 
+// The post's own image, when set, is what links to it show when shared
+const shareImage = data.featured_image?.src ? absolute(data.featured_image.src) : undefined;
+
 const crumbs = [
 	{ name: t.home, href: "/" },
 	{ name: t.writing, href: "/writing" },
@@ -53,6 +56,7 @@ if (data.translation_slug) {
 	title={seoMeta.title || `${data.title} · Quang Dang`}
 	pageTitle={data.title}
 	description={data.excerpt}
+	image={shareImage}
 	pageType="article"
 	lang={isVi ? "vi" : "en-AU"}
 	alternates={alternates}
