@@ -313,8 +313,8 @@ main { padding-bottom: var(--gap-section); overflow-x: clip; }
 }
 
 @media (max-width: 600px) {
-  /* The title sits right below, so the trail keeps only the way back up */
-  .crumbs li:last-child { display: none; }
+  /* The title sits right below, so the current page leaves the visible trail but stays for screen readers */
+  .crumbs li:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .hero .intro, .hero .facts { grid-column: 1 / -1; }
   .hero .facts { gap: 0.75rem; grid-row: 4; }
   .hero-figure { grid-column: 3 / span 8; grid-row: 3; margin-top: 2.5rem; }
