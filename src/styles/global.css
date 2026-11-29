@@ -66,11 +66,11 @@ a:hover { color: var(--color-red); }
 /* Header */
 .site-header { padding: 1.5rem 0; }
 .site-header .frame { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
-.wordmark { font-weight: 600; letter-spacing: -0.01em; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5em; }
+.wordmark { white-space: nowrap; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5em; }
 .q-mark { width: 1.75em; height: 1.75em; flex: none; }
 .q-mark__ring, .q-mark__slash { fill: none; stroke: var(--color-ink); stroke-width: 11; stroke-linecap: round; }
 .q-mark__dot { fill: var(--color-red); }
-.nav { display: flex; align-items: center; gap: 1.75rem; }
+.nav { display: flex; align-items: center; gap: 1.75rem; margin-left: auto; }
 .nav a:not(.btn) { text-decoration: none; padding: 0.75rem 0; }
 
 .btn {
@@ -84,7 +84,7 @@ a:hover { color: var(--color-red); }
 .btn:active { transform: scale(0.97); }
 .btn svg { width: 18px; height: 18px; transition: transform 300ms var(--ease); }
 .btn:hover svg { transform: translateX(3px); }
-.nav .btn { min-height: 44px; padding: 0 1.125rem; }
+.site-header .btn { min-height: 44px; padding: 0 1.125rem; white-space: nowrap; }
 
 /* Type roles */
 .display, .title {
@@ -191,6 +191,10 @@ main { padding-bottom: var(--gap-section); overflow-x: clip; }
 .signature { grid-column: 1 / -1; margin-top: var(--gap-section); overflow: hidden; padding: 0.06em 0 0.02em; font-size: clamp(3rem, 14vw, 14rem); font-weight: 500; line-height: 0.84; letter-spacing: -0.055em; text-transform: uppercase; white-space: nowrap; }
 .signature > span { display: block; }
 .colophon { grid-column: 1 / -1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.5rem; font-size: var(--t-small); color: var(--color-quiet); }
+/* Footer nav: every page ends with a way on, not only a way to get in touch */
+.footer-nav { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid color-mix(in srgb, var(--color-ground) 15%, transparent); font-size: var(--t-body); }
+.footer-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-ground); text-decoration: none; }
+.footer-nav a:hover { color: var(--color-red); }
 
 /* Case study */
 .cs-head h1 { grid-column: 1 / -1; }
@@ -208,6 +212,14 @@ main { padding-bottom: var(--gap-section); overflow-x: clip; }
 .tradeoff th { font-size: var(--t-small); font-weight: 500; color: var(--color-ink-soft); }
 .byline { margin-top: 4.5rem; }
 .back { margin-top: 1.5rem; }
+/* Breadcrumb: where this page sits, and the way back up */
+.hero:has(> .crumbs) { padding-top: clamp(1rem, 3vw, 2.5rem); }
+.crumbs { margin-bottom: 2rem; font-size: var(--t-small); color: var(--color-ink-soft); }
+.crumbs ol { display: flex; flex-wrap: wrap; align-items: center; }
+.crumbs li { display: flex; align-items: center; min-width: 0; }
+.crumbs li + li::before { content: "/"; content: "/" / ""; margin: 0 0.625rem; color: var(--color-quiet); }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+.crumbs [aria-current="page"] { max-width: 32ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* The travelling full stop (see site.js) */
 .traveller { position: fixed; left: 0; top: 0; width: 100px; height: 100px; border-radius: 50%; background: var(--color-red); transform-origin: 0 0; pointer-events: none; z-index: 5; opacity: 0; will-change: transform; }
@@ -294,9 +306,15 @@ main { padding-bottom: var(--gap-section); overflow-x: clip; }
   .cs-facts { margin-top: 2.5rem; }
 }
 
+/* Every section stays one tap away: below the width where name, links and button fit on one line, the links take their own row */
+@media (max-width: 720px) {
+  .site-header .frame { flex-wrap: wrap; row-gap: 0.25rem; }
+  .nav { order: 3; flex-basis: 100%; margin-left: 0; gap: 1.25rem; }
+}
+
 @media (max-width: 600px) {
-  .nav { gap: 1rem; }
-  .nav .opt { display: none; }
+  /* The title sits right below, so the current page leaves the visible trail but stays for screen readers */
+  .crumbs li:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .hero .intro, .hero .facts { grid-column: 1 / -1; }
   .hero .facts { gap: 0.75rem; grid-row: 4; }
   .hero-figure { grid-column: 3 / span 8; grid-row: 3; margin-top: 2.5rem; }

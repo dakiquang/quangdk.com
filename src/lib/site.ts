@@ -33,14 +33,27 @@ export const SITE = {
 
 export const NAV = [
 	{ label: "Work", href: "/work" },
-	{ label: "About", href: "/about", optional: true },
-	{ label: "Services", href: "/services", optional: true },
-	{ label: "Writing", href: "/writing", optional: true },
+	{ label: "About", href: "/about" },
+	{ label: "Services", href: "/services" },
+	{ label: "Writing", href: "/writing" },
 ] as const;
 
 export const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(SITE.mailSubject)}`;
 
 export const absolute = (path: string) => new URL(path, SITE.url).href;
+
+export type Crumb = { name: string; href: string };
+
+// One list feeds both the visible breadcrumb and its structured data, so they cannot drift apart
+export const breadcrumbJsonLd = (crumbs: readonly Crumb[]) => ({
+	"@type": "BreadcrumbList",
+	itemListElement: crumbs.map((crumb, i) => ({
+		"@type": "ListItem",
+		position: i + 1,
+		name: crumb.name,
+		item: absolute(crumb.href),
+	})),
+});
 
 export const personJsonLd = () => ({
 	"@type": "Person",

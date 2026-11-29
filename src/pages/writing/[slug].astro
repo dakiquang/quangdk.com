@@ -2,8 +2,9 @@
 import { getEmDashEntry, getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
 import { formatDate, type PostData } from "../../lib/content";
-import { absolute } from "../../lib/site";
+import { absolute, breadcrumbJsonLd } from "../../lib/site";
 
 const { slug } = Astro.params;
 if (!slug) return Astro.rewrite("/404");
@@ -21,8 +22,14 @@ const published = formatDate(data.publishedAt, locale);
 const updated = formatDate(data.updatedAt, locale);
 
 const t = isVi
-	? { home: "Trang chủ", writing: "Bài viết", kind: "Loại", published: "Ngày đăng", by: "Viết bởi", updated: "Cập nhật", back: "Quay lại" }
-	: { home: "Home", writing: "Writing", kind: "Kind", published: "Published", by: "Written by", updated: "Updated", back: "Back to writing" };
+	? { home: "Trang chủ", writing: "Bài viết", crumbs: "Đường dẫn", kind: "Loại", published: "Ngày đăng", by: "Viết bởi", updated: "Cập nhật", back: "Quay lại" }
+	: { home: "Home", writing: "Writing", crumbs: "Breadcrumb", kind: "Kind", published: "Published", by: "Written by", updated: "Updated", back: "Back to writing" };
+
+const crumbs = [
+	{ name: t.home, href: "/" },
+	{ name: t.writing, href: "/writing" },
+	{ name: data.title, href: `/writing/${slug}` },
+];
 
 // Link the two language versions only when the other one is published too
 let alternates: { hreflang: string; href: string }[] = [];
@@ -55,19 +62,11 @@ if (data.translation_slug) {
 		author: "Quang Dang",
 	}}
 	content={{ collection: "posts", id: data.id, slug }}
-	jsonLd={[
-		{
-			"@type": "BreadcrumbList",
-			itemListElement: [
-				{ "@type": "ListItem", position: 1, name: t.home, item: absolute("/") },
-				{ "@type": "ListItem", position: 2, name: t.writing, item: absolute("/writing") },
-				{ "@type": "ListItem", position: 3, name: data.title, item: absolute(`/writing/${slug}`) },
-			],
-		},
-	]}
+	jsonLd={[breadcrumbJsonLd(crumbs)]}
 >
 	<article>
 		<div class="hero cs-head frame">
+			<Breadcrumb crumbs={crumbs} label={t.crumbs} />
 			<div class="grid">
 				<h1 class="display article-title">{data.title}<span class="dot" aria-hidden="true"></span></h1>
 				{data.excerpt && <p class="lead" data-load style="--d:300ms">{data.excerpt}</p>}

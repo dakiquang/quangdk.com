@@ -2,8 +2,9 @@
 import { getEmDashEntry } from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
 import type { WorkData } from "../../lib/content";
-import { absolute } from "../../lib/site";
+import { breadcrumbJsonLd } from "../../lib/site";
 
 const { slug } = Astro.params;
 if (!slug) return Astro.rewrite("/404");
@@ -20,6 +21,11 @@ const facts = [
 	["Stack", data.stack],
 ].filter(([, value]) => value) as [string, string][];
 const tradeoffs = data.tradeoffs ?? [];
+const crumbs = [
+	{ name: "Home", href: "/" },
+	{ name: "Work", href: "/work" },
+	{ name: data.title, href: `/work/${slug}` },
+];
 ---
 
 <Base
@@ -33,19 +39,11 @@ const tradeoffs = data.tradeoffs ?? [];
 		author: "Quang Dang",
 	}}
 	content={{ collection: "work", id: data.id, slug }}
-	jsonLd={[
-		{
-			"@type": "BreadcrumbList",
-			itemListElement: [
-				{ "@type": "ListItem", position: 1, name: "Home", item: absolute("/") },
-				{ "@type": "ListItem", position: 2, name: "Work", item: absolute("/work") },
-				{ "@type": "ListItem", position: 3, name: data.title, item: absolute(`/work/${slug}`) },
-			],
-		},
-	]}
+	jsonLd={[breadcrumbJsonLd(crumbs)]}
 >
 	<article>
 		<div class="hero cs-head frame">
+			<Breadcrumb crumbs={crumbs} />
 			<div class="grid">
 				<h1 class="display lines">
 					<span class="line"><span data-line>{data.title}<span class="dot" aria-hidden="true"></span></span></span>

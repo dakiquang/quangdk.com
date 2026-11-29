@@ -1,0 +1,21 @@
+---
+import type { Crumb } from "../lib/site";
+
+interface Props {
+	crumbs: readonly Crumb[];
+	label?: string;
+}
+
+const { crumbs, label = "Breadcrumb" } = Astro.props;
+const last = crumbs.length - 1;
+---
+
+<nav class="crumbs" aria-label={label}>
+	<ol>
+		{
+			crumbs.map((crumb, i) => (
+				<li>{i === last ? <span aria-current="page">{crumb.name}</span> : <a href={crumb.href}>{crumb.name}</a>}</li>
+			))
+		}
+	</ol>
+</nav>
