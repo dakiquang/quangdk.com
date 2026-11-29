@@ -33,7 +33,7 @@ export type MediaValue = {
 export const mediaUrl = (image?: MediaValue) => {
 	if (image?.src) return image.src;
 	const key = image?.meta?.storageKey;
-	if (key && (image?.provider ?? "local") === "local") return `/_emdash/api/media/file/${key}`;
+	if (key && (image?.provider ?? "local") === "local") return `/_emdash/api/media/file/${encodeURIComponent(key)}`;
 	return undefined;
 };
 
