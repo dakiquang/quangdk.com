@@ -3,7 +3,7 @@ import { getEmDashEntry, getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
-import { formatDate, type PostData } from "../../lib/content";
+import { formatDate, mediaUrl, type PostData } from "../../lib/content";
 import { absolute, breadcrumbJsonLd } from "../../lib/site";
 
 const { slug } = Astro.params;
@@ -26,7 +26,8 @@ const t = isVi
 	: { home: "Home", writing: "Writing", crumbs: "Breadcrumb", kind: "Kind", published: "Published", by: "Written by", updated: "Updated", back: "Back to writing" };
 
 // The post's own image, when set, is what links to it show when shared
-const shareImage = data.featured_image?.src ? absolute(data.featured_image.src) : undefined;
+const imagePath = mediaUrl(data.featured_image);
+const shareImage = imagePath ? absolute(imagePath) : undefined;
 
 const crumbs = [
 	{ name: t.home, href: "/" },
