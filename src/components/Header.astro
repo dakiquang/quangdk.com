@@ -18,16 +18,12 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
 		<nav class="nav" aria-label="Main">
 			{
 				NAV.map((item) => (
-					<a
-						href={item.href}
-						class={"optional" in item && item.optional ? "opt" : undefined}
-						aria-current={isCurrent(item.href) ? "page" : undefined}
-					>
+					<a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
 						{item.label}
 					</a>
 				))
 			}
-			<a class="btn" href="/contact">Get in touch</a>
 		</nav>
+		<a class="btn" href="/contact">Get in touch</a>
 	</div>
 </header>

@@ -2,7 +2,7 @@
 import { Picture } from "astro:assets";
 import Arrow from "./Arrow.astro";
 import cutout from "../assets/portrait-cutout.png";
-import { mailto, SITE } from "../lib/site";
+import { mailto, NAV, SITE } from "../lib/site";
 
 interface Props {
 	/** The contact page uses this block as its own content, so it owns the h1 there */
@@ -55,6 +55,10 @@ const year = new Date().getFullYear();
 				)
 			}
 			<div class="colophon" data-rise style="--i:3">
+				<nav class="footer-nav" aria-label="Site">
+					{NAV.map((item) => <a href={item.href}>{item.label}</a>)}
+					<a href="/contact">Contact</a>
+				</nav>
 				<span>© {year} {SITE.name} ({SITE.handle})</span>
 				<span>Built simply.</span>
 			</div>
