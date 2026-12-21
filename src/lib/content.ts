@@ -93,20 +93,30 @@ const WORDS_PER_MINUTE = 220;
 export const readingMinutes = (content: unknown) =>
 	Math.max(1, Math.ceil(portableTextToPlain(content).split(/\s+/).filter(Boolean).length / WORDS_PER_MINUTE));
 
-/** Show each English/Vietnamese pair once, keeping the newest-first order of the input */
+/** Show each English/Vietnamese pair once, newest first by the date the row shows */
 export function pairPosts(entries: PostEntry[]): PostItem[] {
 	const bySlug = new Map(entries.map((entry) => [entry.id, entry]));
+	// translation_slug may be set on one side only, so link the two entries both ways
+	const partner = new Map<string, PostEntry>();
+	for (const entry of entries) {
+		const other = entry.data.translation_slug ? bySlug.get(entry.data.translation_slug) : undefined;
+		if (!other || other.id === entry.id || partner.has(entry.id) || partner.has(other.id)) continue;
+		partner.set(entry.id, other);
+		partner.set(other.id, entry);
+	}
 	const shown = new Set<string>();
 	const items: PostItem[] = [];
 	for (const entry of entries) {
 		if (shown.has(entry.id)) continue;
-		const other = entry.data.translation_slug ? bySlug.get(entry.data.translation_slug) : undefined;
+		const other = partner.get(entry.id);
 		const [post, alt] = other && entry.data.lang === "vi" && other.data.lang !== "vi" ? [other, entry] : [entry, other];
 		shown.add(post.id);
 		if (alt) shown.add(alt.id);
 		items.push({ post, alt, category: post.data.kind ?? alt?.data.kind, minutes: readingMinutes(post.data.content) });
 	}
-	return items;
+	// A translation published later must not lift an older article above newer ones
+	const time = (item: PostItem) => item.post.data.publishedAt?.getTime() ?? 0;
+	return items.sort((a, b) => time(b) - time(a));
 }
 
 export const formatShortDate = (date: Date | null) =>

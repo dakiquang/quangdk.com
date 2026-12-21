@@ -33,7 +33,7 @@ const ItemHeading = headingLevel === "h1" ? "h2" : "h3";
 			)
 		}
 		{
-			full && categories.length > 1 && (
+			full && categories.length > 0 && (
 				<nav class="filters small" aria-label="Filter by category" data-rise>
 					<a href="/writing" aria-current={current ? undefined : "page"}>
 						All{" "}<sup aria-label={`${total} articles`}>{total}</sup>

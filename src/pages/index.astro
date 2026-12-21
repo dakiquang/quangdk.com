@@ -9,7 +9,8 @@ import WritingList from "../components/WritingList.astro";
 import { getCuts, getPosts, getWork, pairPosts } from "../lib/content";
 import { personJsonLd, SITE } from "../lib/site";
 
-const [cuts, work, posts] = await Promise.all([getCuts(), getWork({ featuredOnly: true }), getPosts(6)]);
+const [cuts, work, posts] = await Promise.all([getCuts(), getWork({ featuredOnly: true }), getPosts()]);
+// Pair over the same set as /writing, so a recent translation still finds its original
 const latest = pairPosts(posts.items).slice(0, 3);
 if (Astro.cache?.enabled) {
 	Astro.cache.set(cuts.cacheHint as never);
