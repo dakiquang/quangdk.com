@@ -1,0 +1,100 @@
+[
+	{
+		"name": "pr-orchestrator",
+		"type": "skill-md",
+		"description": "Orchestrates pull request review for any repo: two different models cross-audit how findings were found and verified, then score. Depending on mode, also makes small fixes, tests, comments, merges, releases, or syncs. Use when the user calls /pr-orchestrator or asks to review, score, fix findings, comment on, merge, or sync a PR. Not tied to a repo, package manager, runtime, or branch name.",
+		"url": "https://raw.githubusercontent.com/dakiquang/pr-orchestrator/cbb3a5a66017b3cf950f151ad0680458204a1c58/skills/pr-orchestrator/SKILL.md",
+		"digest": "sha256:ad9f2caa290d2a323330008f701d53b0fa73b85cb7ca27039e0f133044d0e12b"
+	},
+	{
+		"name": "qk-agent-coord",
+		"type": "skill-md",
+		"description": "Delegate one bounded task (review, isolated implementation, diagnosis, second opinion) to the agent and model the user specifies, then verify the result before accepting it. Use only when the user explicitly invokes qk/agent-coord (`/qk-agent-coord`, `$qk-agent-coord`, `/skill:qk-agent-coord`).",
+		"url": "https://raw.githubusercontent.com/dakiquang/qk/804640e657a2c4d79407d004c4e6988dfabcc1c8/skills/qk-agent-coord/SKILL.md",
+		"digest": "sha256:c018f6b1d635404239e7a7bcf43463815f5b99d0451c8b6b43c8b51745bfd7d9"
+	},
+	{
+		"name": "qk-brainstorm",
+		"type": "skill-md",
+		"description": "Compare approaches to an unclear problem, state trade-offs and assumptions to verify, then recommend one approach for the user to choose. Use only when the user explicitly invokes qk/brainstorm (`/qk-brainstorm`, `$qk-brainstorm`, `/skill:qk-brainstorm`).",
+		"url": "https://raw.githubusercontent.com/dakiquang/qk/804640e657a2c4d79407d004c4e6988dfabcc1c8/skills/qk-brainstorm/SKILL.md",
+		"digest": "sha256:06ed8b18096e79fa900e7ab961e9659978809eefeac1a1e4a4032d6bec897bd2"
+	},
+	{
+		"name": "qk-commit",
+		"type": "skill-md",
+		"description": "Make scoped commits, optionally push and open a PR when those steps are named. Use only when the user explicitly invokes qk/commit (`/qk-commit`, `$qk-commit`, `/skill:qk-commit`).",
+		"url": "https://raw.githubusercontent.com/dakiquang/qk/804640e657a2c4d79407d004c4e6988dfabcc1c8/skills/qk-commit/SKILL.md",
+		"digest": "sha256:ff69cba5a666b7b6b30dc205df930b5b1acd125851afa10379d6e0c3c35fa14e"
+	},
+	{
+		"name": "qk-cook",
+		"type": "skill-md",
+		"description": "Implement a clear request or an approved plan, verifying and reviewing the work itself within the assigned scope. Use only when the user explicitly invokes qk/cook (`/qk-cook`, `$qk-cook`, `/skill:qk-cook`). Do not use for ordinary code-change requests when the user has not invoked qk/cook.",
+		"url": "https://raw.githubusercontent.com/dakiquang/qk/804640e657a2c4d79407d004c4e6988dfabcc1c8/skills/qk-cook/SKILL.md",
+		"digest": "sha256:032de41e2529b8b48e35f2ab2a536fa3b7c3af581bf65089f5a2304b40eb48e4"
+	},
+	{
+		"name": "qk-debug",
+		"type": "skill-md",
+		"description": "Find the root cause of a bug through an evidence chain and reproduction, then propose the smallest fix; does not edit code by default. Use only when the user explicitly invokes qk/debug (`/qk-debug`, `$qk-debug`, `/skill:qk-debug`).",
+		"url": "https://raw.githubusercontent.com/dakiquang/qk/804640e657a2c4d79407d004c4e6988dfabcc1c8/skills/qk-debug/SKILL.md",
+		"digest": "sha256:0157b35865575aec64004b595605537aa3d534aa3de0775a9d9271f5d1994c23"
+	},
+	{
+		"name": "qk-dogfood",
+		"type": "skill-md",
+		"description": "Review work evidence to classify causes and propose minimal instruction improvements, without applying them. Use only when the user explicitly invokes qk/dogfood (`/qk-dogfood`, `$qk-dogfood`, `/skill:qk-dogfood`); not triggered by ordinary review, retro or debug requests.",
+		"url": "https://raw.githubusercontent.com/dakiquang/qk/804640e657a2c4d79407d004c4e6988dfabcc1c8/skills/qk-dogfood/SKILL.md",
+		"digest": "sha256:ca9bbbefe0b6728781fd7813f32ecaea421fcbf46b07c0cfe4233e8ba07a11f7"
+	},
+	{
+		"name": "qk-handoff",
+		"type": "skill-md",
+		"description": "Write a handoff so another session or agent can continue the same work without losing decisions, or take in a handoff and re-check the state before continuing. Use only when the user explicitly invokes qk/handoff (`/qk-handoff`, `$qk-handoff`, `/skill:qk-handoff`).",
+		"url": "https://raw.githubusercontent.com/dakiquang/qk/804640e657a2c4d79407d004c4e6988dfabcc1c8/skills/qk-handoff/SKILL.md",
+		"digest": "sha256:444cc5b84f4e18a7464d237abde37df3e923b2aceee29f00a7a702cf7d6d91e8"
+	},
+	{
+		"name": "qk-morning",
+		"type": "skill-md",
+		"description": "Read the morning brief's cards inside the chat and record the user's decisions with qk decide. Use only when the user explicitly invokes qk/morning (`/qk-morning`, `$qk-morning`, `/skill:qk-morning`).",
+		"url": "https://raw.githubusercontent.com/dakiquang/qk/804640e657a2c4d79407d004c4e6988dfabcc1c8/skills/qk-morning/SKILL.md",
+		"digest": "sha256:26dbd0c076a4aa99d4d9a2c2a9030a1640052d1625a476a83033605944f2d942"
+	},
+	{
+		"name": "qk-plan",
+		"type": "skill-md",
+		"description": "Create, audit or revise an implementation plan with sources, decisions, done criteria and risks. Use only when the user explicitly invokes qk/plan (`/qk-plan`, `$qk-plan`, `/skill:qk-plan`). Do not use for generic planning requests when the user has not invoked qk/plan.",
+		"url": "https://raw.githubusercontent.com/dakiquang/qk/804640e657a2c4d79407d004c4e6988dfabcc1c8/skills/qk-plan/SKILL.md",
+		"digest": "sha256:fb41a14ee7a9fee5dd29ceef7c8e6442d91b7656551cb215be7f4a50cde7e042"
+	},
+	{
+		"name": "qk-prefs",
+		"type": "skill-md",
+		"description": "Review lasting-preference proposals recorded by the qk preference hook and, item by item with the user's approval, apply them to a chosen instruction file or dismiss them. Use only when the user explicitly invokes qk/prefs (`/qk-prefs`, `$qk-prefs`, `/skill:qk-prefs`); not triggered by ordinary requests to remember something.",
+		"url": "https://raw.githubusercontent.com/dakiquang/qk/804640e657a2c4d79407d004c4e6988dfabcc1c8/skills/qk-prefs/SKILL.md",
+		"digest": "sha256:4de7eb61af3ca9bf745455425bd8aec7d639c84537b93f430e4735207919afa5"
+	},
+	{
+		"name": "qk-release-notes",
+		"type": "skill-md",
+		"description": "Draft release notes and CHANGELOG entries from commits, PRs and verified evidence, in one or two languages; no tagging, no publishing. Use only when the user explicitly invokes qk/release-notes (`/qk-release-notes`, `$qk-release-notes`, `/skill:qk-release-notes`).",
+		"url": "https://raw.githubusercontent.com/dakiquang/qk/804640e657a2c4d79407d004c4e6988dfabcc1c8/skills/qk-release-notes/SKILL.md",
+		"digest": "sha256:8e3efc2cb20be4be46f22178c263b13eaa16a5de1b61556b8ab4be9d5b39990b"
+	},
+	{
+		"name": "qk-research",
+		"type": "skill-md",
+		"description": "Answer a decision-relevant question using primary sources and controlled experiments, clearly separating what was verified from inference. Use only when the user explicitly invokes qk/research (`/qk-research`, `$qk-research`, `/skill:qk-research`).",
+		"url": "https://raw.githubusercontent.com/dakiquang/qk/804640e657a2c4d79407d004c4e6988dfabcc1c8/skills/qk-research/SKILL.md",
+		"digest": "sha256:379fab4d4a36c2eea354652567d462aea16a5dbc91950e13a688a1e74814373a"
+	},
+	{
+		"name": "qk-test",
+		"type": "skill-md",
+		"description": "Independently verify a change with test, lint and typecheck commands discovered from the repo; report actual results, classify new failures versus baseline, and never edit to make it green. Use only when the user explicitly invokes qk/test (`/qk-test`, `$qk-test`, `/skill:qk-test`).",
+		"url": "https://raw.githubusercontent.com/dakiquang/qk/804640e657a2c4d79407d004c4e6988dfabcc1c8/skills/qk-test/SKILL.md",
+		"digest": "sha256:5c72567fe97fb961095c930a17fa1781b5b6ffc25bf441b011e0d00c072a579d"
+	}
+]

@@ -31,6 +31,14 @@ Lighthouse 12 against production, 31 October 2026:
 - Motion is progressive enhancement. The page reads fully without JavaScript, and everything stops for reduced motion.
 - One red dot travels between section titles as you scroll, built from small scripts in `src/scripts/`.
 
+## For agents
+
+- Any page answers in Markdown when the request prefers `text/markdown` (`src/middleware.ts`); every page sends a `Link` header to the resources below.
+- `/mcp` is a public, read-only MCP server (Streamable HTTP, stateless, no sign-in) over published content only (`src/lib/mcp-tools.ts`). Its Server Card is at `/mcp/server-card`.
+- Discovery files: `/.well-known/ai-catalog.json`, `/.well-known/api-catalog`, `/.well-known/agent-skills/index.json`, `/.well-known/poppy.json`, `/llms.txt`.
+- Browsers with WebMCP get three of the MCP tools (`src/scripts/webmcp.ts`).
+- The skills index pins each SKILL.md to a commit. To pick up new skill versions, run `node scripts/update-agent-skills.mjs` and commit `src/data/agent-skills.json`.
+
 ## Run it
 
 Needs Node 22.23.4 or later and pnpm 10.
