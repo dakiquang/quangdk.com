@@ -1,4 +1,6 @@
 ---
+import { OFFERS, REVIEW, SERVICE_TERMS } from "../lib/services";
+
 interface Props {
 	headingLevel?: "h1" | "h2";
 }
@@ -6,12 +8,7 @@ interface Props {
 const { headingLevel = "h2" } = Astro.props;
 const Heading = headingLevel;
 
-const offers = [
-	{ title: "Fractional tech lead", body: "Senior technical leadership for a small team that doesn't need it full time yet." },
-	{ title: "Modernise without stopping", body: "Upgrade an ageing app or backend while it keeps serving customers." },
-	{ title: "Build and ship", body: "Web and mobile products from first version to production, payments included." },
-	{ title: "AI with guardrails", body: "AI in your team's work, with review, limits and a clear record of what it did." },
-];
+const offers = OFFERS;
 ---
 
 <section class="services" id="services" aria-labelledby="services-title">
@@ -22,9 +19,9 @@ const offers = [
 			</div>
 			<div class="main">
 				<div class="entry" data-rise>
-					<h3>Start with a review<span class="dot" aria-hidden="true"></span></h3>
+					<h3>{REVIEW.heading}<span class="dot" aria-hidden="true"></span></h3>
 					<p class="lead">
-						A fixed-scope look at your product and your codebase together, with a short report on what to simplify first.
+						{REVIEW.body}
 					</p>
 				</div>
 				<div class="offers">
@@ -40,7 +37,7 @@ const offers = [
 						))
 					}
 				</div>
-				<p class="terms small">A small number of projects at a time. Remote from Vietnam, for teams in Australia, Europe and Vietnam.</p>
+				<p class="terms small">{SERVICE_TERMS}</p>
 			</div>
 		</div>
 	</div>

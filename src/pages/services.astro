@@ -1,15 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import ServicesSection from "../components/ServicesSection.astro";
+import { SERVICES } from "../lib/services";
 import { absolute, personJsonLd } from "../lib/site";
 
-const offers = [
-	"Product and engineering review",
-	"Fractional tech lead",
-	"Modernise without stopping",
-	"Build and ship",
-	"AI with guardrails",
-];
+const offers = SERVICES.map((service) => service.title);
 ---
 
 <Base
