@@ -1,0 +1,10 @@
+# Static files from public/ keep their names across deploys, so they get 30 days rather than immutable.
+# Replace one under a new file name to change it sooner. The adapter appends the /_astro/* rule at build time.
+/favicon.svg
+  Cache-Control: public, max-age=2592000
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=2592000
+
+/images/*
+  Cache-Control: public, max-age=2592000
