@@ -1,0 +1,26 @@
+---
+// An embed block: an X post becomes X's own card (the script loads only on pages that have one);
+// any other embed keeps EmDash's renderer.
+import { Embed } from "emdash/ui";
+import { X_POST } from "../lib/x-post";
+
+interface Props {
+	node: { _type: "embed"; _key: string; url: string; provider?: string; html?: string; caption?: string };
+}
+
+const { node } = Astro.props;
+const match = node?.url?.match(X_POST);
+---
+
+{
+	match ? (
+		<figure class="x-embed">
+			<blockquote class="twitter-tweet" data-dnt="true">
+				<a href={`https://twitter.com/${match[1]}/status/${match[2]}`}>@{match[1]} on X</a>
+			</blockquote>
+			{node.caption && <figcaption class="small">{node.caption}</figcaption>}
+		</figure>
+	) : (
+		<Embed node={node} />
+	)
+}
