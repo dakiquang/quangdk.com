@@ -1,4 +1,5 @@
 // Portable Text (the CMS body format) to Markdown, for agents that read posts and case studies through the MCP server.
+import { mediaUrl } from "./content";
 import { SITE } from "./site";
 
 type Span = { _type: "span"; text?: string; marks?: string[] };
@@ -14,7 +15,7 @@ type Block = {
 	language?: string;
 	alt?: string;
 	url?: string;
-	asset?: { url?: string };
+	asset?: { _ref?: string; url?: string; src?: string; alt?: string; provider?: string; meta?: { storageKey?: string } };
 };
 
 const DECORATORS: Record<string, [string, string]> = {
@@ -66,8 +67,12 @@ export function portableTextToMarkdown(value: unknown): string {
 			numbered = 0;
 			lines.push("", `\`\`\`${block.language ?? ""}`, block.code, "```", "");
 		} else if (block._type === "image") {
-			const src = block.url ?? block.asset?.url;
-			if (src) lines.push("", `![${block.alt ?? ""}](${absoluteUrl(src)})`, "");
+			// Same order as EmDash's image renderer: asset url, asset src, then the local file key
+			const asset = block.asset;
+			const src = block.url ?? mediaUrl({ id: asset?._ref ?? "", src: asset?.url ?? asset?.src, provider: asset?.provider, meta: asset?.meta });
+			const alt = block.alt ?? asset?.alt ?? "";
+			if (src) lines.push("", `![${alt}](${absoluteUrl(src)})`, "");
+			else if (alt) lines.push("", `_Image: ${alt}_`, "");
 		}
 	}
 	return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();

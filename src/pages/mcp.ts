@@ -27,7 +27,8 @@ const error = (id: Message["id"], code: number, message: string, status = 200) =
 	reply({ jsonrpc: "2.0", id: id ?? null, error: { code, message } }, status);
 
 async function handle(message: Message): Promise<Response> {
-	const { id, method, params = {} } = message;
+	const { id, method } = message;
+	const params = message.params && typeof message.params === "object" && !Array.isArray(message.params) ? message.params : {};
 	switch (method) {
 		case "initialize": {
 			const asked = String(params.protocolVersion ?? "");

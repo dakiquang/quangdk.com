@@ -67,7 +67,8 @@ export function pageToMarkdown(html: string, url: URL): MarkdownPage | null {
 		.trim();
 
 	const jsonLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)].map((m) => m[1].trim());
-	const tail = jsonLd.length > 0 ? `\n\n\`\`\`json\n${jsonLd.join("\n")}\n\`\`\`` : "";
+	// One fenced block per script, so each block stays valid JSON
+	const tail = jsonLd.map((block) => `\n\n\`\`\`json\n${block}\n\`\`\``).join("");
 
 	const markdown = `${front.join("\n")}\n\n${body}${tail}\n`;
 	// Rough estimate (about 4 characters per token), same purpose as Cloudflare's x-markdown-tokens

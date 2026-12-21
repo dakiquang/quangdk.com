@@ -130,12 +130,20 @@ const DISCOVERY_CORS = {
 /** CORS preflight answer for the discovery documents. */
 export const discoveryPreflight = () => new Response(null, { status: 204, headers: { ...DISCOVERY_CORS, "Access-Control-Max-Age": "86400" } });
 
+/** If-None-Match uses weak comparison for GET and HEAD (RFC 9110 13.1.2): a list of tags, W/ prefixes or "*". */
+const matchesEtag = (header: string | null, etag: string) =>
+	header !== null &&
+	header.split(",").some((tag) => {
+		const value = tag.trim();
+		return value === "*" || value.replace(/^W\//, "") === etag;
+	});
+
 /** JSON response with CORS, caching and an ETag, as the Server Card spec asks; the other documents reuse it. */
 export async function discoveryResponse(request: Request, body: unknown, contentType: string) {
 	const text = `${JSON.stringify(body, null, 2)}\n`;
 	const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
 	const etag = `"${[...new Uint8Array(digest).slice(0, 12)].map((b) => b.toString(16).padStart(2, "0")).join("")}"`;
 	const headers = { "Content-Type": contentType, "Cache-Control": "public, max-age=3600", ETag: etag, ...DISCOVERY_CORS };
-	if (request.headers.get("if-none-match") === etag) return new Response(null, { status: 304, headers });
+	if (matchesEtag(request.headers.get("if-none-match"), etag)) return new Response(null, { status: 304, headers });
 	return new Response(request.method === "HEAD" ? null : text, { headers });
 }
