@@ -3,7 +3,7 @@ import { getEmDashEntry, getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
-import { formatDate, mediaUrl, type PostData } from "../../lib/content";
+import { categorySlug, formatDate, mediaUrl, readingMinutes, type PostData } from "../../lib/content";
 import { absolute, breadcrumbJsonLd } from "../../lib/site";
 
 const { slug } = Astro.params;
@@ -22,8 +22,8 @@ const published = formatDate(data.publishedAt, locale);
 const updated = formatDate(data.updatedAt, locale);
 
 const t = isVi
-	? { home: "Trang chủ", writing: "Bài viết", crumbs: "Đường dẫn", kind: "Loại", published: "Ngày đăng", by: "Viết bởi", updated: "Cập nhật", back: "Quay lại" }
-	: { home: "Home", writing: "Writing", crumbs: "Breadcrumb", kind: "Kind", published: "Published", by: "Written by", updated: "Updated", back: "Back to writing" };
+	? { home: "Trang chủ", writing: "Bài viết", crumbs: "Đường dẫn", kind: "Chủ đề", published: "Ngày đăng", reading: "Thời gian đọc", minutes: "phút", also: "Bản khác", otherLang: "English", by: "Viết bởi", updated: "Cập nhật", back: "Quay lại" }
+	: { home: "Home", writing: "Writing", crumbs: "Breadcrumb", kind: "Category", published: "Published", reading: "Reading time", minutes: "min", also: "Also in", otherLang: "Tiếng Việt", by: "Written by", updated: "Updated", back: "Back to writing" };
 
 // The post's own image, when set, is what links to it show when shared
 const imagePath = mediaUrl(data.featured_image);
@@ -37,9 +37,11 @@ const crumbs = [
 
 // Link the two language versions only when the other one is published too
 let alternates: { hreflang: string; href: string }[] = [];
+let translated = false;
 if (data.translation_slug) {
 	const other = await getEmDashEntry("posts", data.translation_slug);
 	if (other.entry) {
+		translated = true;
 		const self = absolute(`/writing/${slug}`);
 		const otherUrl = absolute(`/writing/${data.translation_slug}`);
 		const en = isVi ? otherUrl : self;
@@ -76,8 +78,10 @@ if (data.translation_slug) {
 				<h1 class="display article-title">{data.title}<span class="dot" aria-hidden="true"></span></h1>
 				{data.excerpt && <p class="lead" data-load style="--d:300ms">{data.excerpt}</p>}
 				<dl class="cs-facts" data-load style="--d:400ms">
-					{data.kind && (<div><dt>{t.kind}</dt><dd>{data.kind}</dd></div>)}
+					{data.kind && (<div><dt>{t.kind}</dt><dd><a href={`/writing?category=${categorySlug(data.kind)}`}>{data.kind}</a></dd></div>)}
 					{published && (<div><dt>{t.published}</dt><dd><time datetime={data.publishedAt?.toISOString()}>{published}</time></dd></div>)}
+					<div><dt>{t.reading}</dt><dd>{readingMinutes(data.content)} {t.minutes}</dd></div>
+					{translated && (<div><dt>{t.also}</dt><dd><a href={`/writing/${data.translation_slug}`} hreflang={isVi ? "en" : "vi"} lang={isVi ? undefined : "vi"}>{t.otherLang}</a></dd></div>)}
 				</dl>
 			</div>
 		</div>

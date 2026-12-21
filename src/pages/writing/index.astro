@@ -1,18 +1,28 @@
 ---
 import Base from "../../layouts/Base.astro";
 import WritingList from "../../components/WritingList.astro";
-import { getPosts } from "../../lib/content";
+import { categorySlug, getPosts, pairPosts } from "../../lib/content";
 
 const posts = await getPosts();
 if (Astro.cache?.enabled) Astro.cache.set(posts.cacheHint as never);
+
+const all = pairPosts(posts.items);
+const counts = new Map<string, number>();
+for (const item of all) if (item.category) counts.set(item.category, (counts.get(item.category) ?? 0) + 1);
+const categories = [...counts].map(([name, count]) => ({ name, slug: categorySlug(name), count }));
+
+// An unknown category shows the whole list; the canonical URL is /writing either way
+const requested = Astro.url.searchParams.get("category");
+const current = categories.find((category) => category.slug === requested);
+const items = current ? all.filter((item) => item.category && categorySlug(item.category) === current.slug) : all;
 ---
 
 <Base
-	title="Writing on Simple Software · Quang Dang"
+	title={current ? `${current.name} · Writing · Quang Dang` : "Writing on Simple Software · Quang Dang"}
 	pageTitle="Writing"
 	description="Notes from building and running production software: simplicity, modernisation, payments and AI with guardrails."
 >
 	<div class="page-top">
-		<WritingList items={posts.items} headingLevel="h1" />
+		<WritingList items={items} headingLevel="h1" full categories={categories} current={current?.slug} total={all.length} />
 	</div>
 </Base>
