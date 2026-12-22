@@ -3,8 +3,10 @@ import { getEmDashEntry, getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
+import XEmbed from "../../components/XEmbed.astro";
 import { categorySlug, formatDate, mediaUrl, readingMinutes, type PostData } from "../../lib/content";
 import { absolute, breadcrumbJsonLd } from "../../lib/site";
+import { hasXPost } from "../../lib/x-post";
 
 const { slug } = Astro.params;
 if (!slug) return Astro.rewrite("/404");
@@ -89,11 +91,12 @@ if (data.translation_slug) {
 		<div class="section frame">
 			<div class="grid">
 				<div class="prose">
-					{data.content && <PortableText value={data.content as never} />}
+					{data.content && <PortableText value={data.content as never} components={{ type: { embed: XEmbed } }} />}
 					<p class="byline small">
 						{t.by} <a href="/about">Quang Dang</a>.{updated && updated !== published && ` ${t.updated} ${updated}.`}
 					</p>
 					<p class="back"><a href="/writing">{t.back}</a></p>
+					{hasXPost(data.content) && <script is:inline async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>}
 				</div>
 			</div>
 		</div>

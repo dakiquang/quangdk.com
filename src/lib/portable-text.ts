@@ -73,6 +73,9 @@ export function portableTextToMarkdown(value: unknown): string {
 			const alt = block.alt ?? asset?.alt ?? "";
 			if (src) lines.push("", `![${alt}](${absoluteUrl(src)})`, "");
 			else if (alt) lines.push("", `_Image: ${alt}_`, "");
+		} else if (block._type === "embed" && block.url) {
+			numbered = 0;
+			lines.push("", `[${block.url}](${block.url})`, "");
 		}
 	}
 	return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
